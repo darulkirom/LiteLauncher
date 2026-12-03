@@ -309,7 +309,8 @@ public class MainActivity extends Activity implements Host {
     @Override
     public Bitmap icon(final App a, final int px, View req) {
         final boolean ios = prefs.iosIcons();
-        final String key = a.key + "@" + px + (ios ? "i" : "o");
+        final boolean sys = prefs.getBool("sysIcons", true);
+        final String key = a.key + "@" + px + (ios ? "i" : "o") + (sys ? "s" : "n");
         Bitmap b = cache.get(key);
         if (b != null) return b;
         List<View> waiters = pending.get(key);
@@ -319,9 +320,8 @@ public class MainActivity extends Activity implements Host {
             if (req != null) waiters.add(req);
             io.execute(new Runnable() {
                 @Override public void run() {
-                    Bitmap nb = null;
                     try {
-                        nb = IconMaker.make(pm, a.info, px, ios);
+                        Bitmap nb = IconMaker.make(pm, getAssets(), a.info, px, ios, sys);
                         cache.put(key, nb);
                     } catch (Throwable ignored) { }
                     ui.post(new Runnable() {
@@ -561,7 +561,7 @@ public class MainActivity extends Activity implements Host {
     }
 
     private void rebuild() {
-        if (insTop < 0 || apps.isEmpty() && byKey.isEmpty() && false) return;
+        if (insTop < 0) return;
         closeOverlay(false);
         DisplayMetrics dm = new DisplayMetrics();
         getWindowManager().getDefaultDisplay().getRealMetrics(dm);
