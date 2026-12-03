@@ -23,9 +23,9 @@ final class LibCard extends View {
     private final Paint bg = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint stroke = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint ip = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
-    private final TextPaint tp = new TextPaint(Paint.ANTI_ALIAS_FLAG | Paint.SUBPIXEL_TEXT);
-    private final Paint mag = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final TextPaint tp = new TextPaint(Paint.ANTI_ALIAS_FLAG | Paint.SUBPIXEL_TEXT_FLAG);
     private final RectF[] slots = new RectF[4];
+    private final RectF tmp = new RectF();
     private final GestureDetector gd;
 
     LibCard(Context c, final Host h, final String title, final List<App> apps, float k, int cw) {
@@ -92,9 +92,9 @@ final class LibCard extends View {
     @Override
     protected void onDraw(Canvas c) {
         float r = 26f * k;
-        RectF card = new RectF(0, 0, cw, cw);
-        c.drawRoundRect(card, r, r, bg);
-        c.drawRoundRect(card, r, r, stroke);
+        tmp.set(0, 0, cw, cw);
+        c.drawRoundRect(tmp, r, r, bg);
+        c.drawRoundRect(tmp, r, r, stroke);
         layoutSlots();
         int n = apps.size();
         int ic = Math.round(slots[0].width());
@@ -119,7 +119,10 @@ final class LibCard extends View {
             int col = j % 2, row = j / 2;
             float x = s.left + col * (sub + gap), y = s.top + row * (sub + gap);
             Bitmap b = host.icon(apps.get(idx), ic, this);
-            if (b != null) c.drawBitmap(b, null, new RectF(x, y, x + sub, y + sub), ip);
+            if (b != null) {
+                RectF d = new RectF(x, y, x + sub, y + sub);
+                c.drawBitmap(b, null, d, ip);
+            }
         }
     }
 
