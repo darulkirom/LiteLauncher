@@ -1,3 +1,26 @@
 <resources>
     <string name="app_name">Lite Launcher</string>
+    <string name="home_settings">Home settings</string>
+    <string name="grid">Home screen grid</string>
+    <string name="show_names">Show app names</string>
+    <string name="search_bar">Search bar</string>
+    <string name="glance">At a Glance</string>
+    <string name="themed">Themed icons</string>
+    <string name="themed_sum">Tint icons with your wallpaper colors (Android 13+)</string>
+    <string name="suggest">Suggested apps</string>
+    <string name="swipe">Swipe down for notifications</string>
+    <string name="default_home">Default home app</string>
+    <string name="default_home_sum">Choose which launcher is used</string>
+    <string name="about">About</string>
+    <string name="about_sum">Lite Launcher 2.0 · Android 17 style</string>
+    <string name="search_hint">Search apps</string>
+    <string name="search_ph">Search</string>
+    <string name="app_info">App info</string>
+    <string name="uninstall">Uninstall</string>
+    <string name="add_home">Add to Home screen</string>
+    <string name="remove_home">Remove</string>
+    <string name="wallpaper">Wallpaper &amp; style</string>
+    <string name="home_full">Home screen is full</string>
+    <string name="voice_fail">Voice search isn\'t available</string>
+    <string name="alarm_fmt">Alarm · %1$s</string>
 </resources>

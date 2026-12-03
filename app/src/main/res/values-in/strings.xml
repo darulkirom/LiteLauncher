@@ -1,0 +1,25 @@
+<resources>
+    <string name="home_settings">Setelan layar utama</string>
+    <string name="grid">Kisi layar utama</string>
+    <string name="show_names">Tampilkan nama aplikasi</string>
+    <string name="search_bar">Bilah penelusuran</string>
+    <string name="glance">At a Glance</string>
+    <string name="themed">Ikon bertema</string>
+    <string name="themed_sum">Warnai ikon dengan warna wallpaper (Android 13+)</string>
+    <string name="suggest">Aplikasi yang disarankan</string>
+    <string name="swipe">Geser ke bawah untuk notifikasi</string>
+    <string name="default_home">Aplikasi layar utama default</string>
+    <string name="default_home_sum">Pilih launcher yang dipakai</string>
+    <string name="about">Tentang</string>
+    <string name="about_sum">Lite Launcher 2.0 · gaya Android 17</string>
+    <string name="search_hint">Cari aplikasi</string>
+    <string name="search_ph">Telusuri</string>
+    <string name="app_info">Info aplikasi</string>
+    <string name="uninstall">Copot pemasangan</string>
+    <string name="add_home">Tambahkan ke layar utama</string>
+    <string name="remove_home">Hapus</string>
+    <string name="wallpaper">Wallpaper &amp; gaya</string>
+    <string name="home_full">Layar utama penuh</string>
+    <string name="voice_fail">Penelusuran suara tidak tersedia</string>
+    <string name="alarm_fmt">Alarm · %1$s</string>
+</resources>

@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: build
+  group: build-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -17,19 +17,6 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: 8.7 }
-
-      # Font SF Pro milik Apple tidak boleh disebarkan, jadi pakai Inter (SIL OFL)
-      # yang proporsinya paling mirip. Kalau gagal diunduh, app otomatis pakai font sistem.
-      - name: Download Inter font (pengganti SF Pro)
-        continue-on-error: true
-        run: |
-          mkdir -p app/src/main/assets/fonts /tmp/inter
-          curl -fsSL -o /tmp/inter.zip https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip
-          unzip -q /tmp/inter.zip -d /tmp/inter
-          F=$(find /tmp/inter \( -name 'Inter-Medium.ttf' -o -name 'Inter-Medium.otf' \) | head -1)
-          echo "font found: $F"
-          if [ -n "$F" ]; then cp "$F" app/src/main/assets/fonts/Inter-Medium.ttf; fi
-          ls -la app/src/main/assets/fonts
 
       - name: Build release (unsigned)
         run: gradle assembleRelease --no-daemon
