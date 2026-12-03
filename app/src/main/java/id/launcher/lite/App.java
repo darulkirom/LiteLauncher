@@ -1,26 +1,25 @@
 package id.launcher.lite;
 
 import android.content.ComponentName;
-import android.content.pm.ResolveInfo;
-import java.util.Locale;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.LauncherActivityInfo;
 
+/** Satu entri launcher (activity) milik user utama. */
 final class App {
-    final String label, lower, pkg, key;
+    final String key;
+    final String pkg;
+    final String label;
     final ComponentName cn;
-    final ResolveInfo info;
-    final int category;
-    final long installed;
+    final LauncherActivityInfo info;
     final boolean system;
 
-    App(String label, ResolveInfo ri, int category, long installed, boolean system) {
-        this.label = label;
-        this.lower = label.toLowerCase(Locale.getDefault());
-        this.info = ri;
-        this.pkg = ri.activityInfo.packageName;
-        this.cn = new ComponentName(pkg, ri.activityInfo.name);
-        this.key = cn.flattenToString();
-        this.category = category;
-        this.installed = installed;
-        this.system = system;
+    App(LauncherActivityInfo i) {
+        info = i;
+        cn = i.getComponentName();
+        key = cn.flattenToString();
+        pkg = cn.getPackageName();
+        label = String.valueOf(i.getLabel());
+        int f = i.getApplicationInfo().flags;
+        system = (f & ApplicationInfo.FLAG_SYSTEM) != 0 && (f & ApplicationInfo.FLAG_UPDATED_SYSTEM_APP) == 0;
     }
 }
