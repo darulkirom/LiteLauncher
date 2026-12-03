@@ -82,6 +82,7 @@ public class SettingsActivity extends Activity {
         pick(c, "Jumlah Kolom", "cols", new String[]{"4", "5", "6"}, new int[]{4, 5, 6}, 4);
         sw(c, "Tampilkan Nama App", "labels", true);
         sw(c, "Bentuk Ikon iOS", "ios", true);
+        sw(c, "Ikon Sistem Gaya iOS", "sysIcons", true);
         pick(c, "Urutan App", "order", new String[]{"Abjad", "Terbaru"}, null, 0);
         pickBool(c, "App Baru Diunduh", "newLib",
                 new String[]{"Layar Utama & Library", "Hanya Library"});
@@ -117,7 +118,7 @@ public class SettingsActivity extends Activity {
         row(c, "Atur Ulang Dock & Layout", "", new View.OnClickListener() {
             @Override public void onClick(View v) { confirmReset(); }
         });
-        row(c, "Tentang", "", new View.OnClickListener() {
+        row(c, "Tentang & Lisensi", "", new View.OnClickListener() {
             @Override public void onClick(View v) { about(); }
         });
     }
@@ -163,8 +164,10 @@ public class SettingsActivity extends Activity {
 
     private void about() {
         dialog().setTitle("Lite Launcher")
-                .setMessage("Launcher ringan bergaya iOS untuk arm64.\n\nFont: Inter (SIL OFL). "
-                        + "Tidak berafiliasi dengan Apple.")
+                .setMessage("Launcher ringan bergaya iOS untuk arm64. Tidak berafiliasi dengan Apple.\n\n"
+                        + "Font: Inter (SIL Open Font License 1.1).\n"
+                        + "Glyph ikon sistem: Ionicons \u00A9 Ionic, lisensi MIT.\n"
+                        + "Ikon & merek Apple tidak dipakai.")
                 .setPositiveButton("OK", null).show();
     }
 
