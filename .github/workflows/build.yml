@@ -1,5 +1,6 @@
 name: Build APK (AOSP testkey)
 on:
+  push:
   workflow_dispatch:
 
 concurrency:
@@ -30,6 +31,27 @@ jobs:
           echo "font found: $F"
           if [ -n "$F" ]; then cp "$F" app/src/main/assets/fonts/Inter-Medium.ttf; fi
           ls -la app/src/main/assets/fonts
+
+      # Ikon bawaan ala iOS: glyph Ionicons (MIT) dirender ke PNG, lalu digambar di atas
+      # tile gradien oleh app. Ikon asli Apple TIDAK dipakai (hak cipta).
+      - name: Download open-source icon glyphs (Ionicons, MIT)
+        continue-on-error: true
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq librsvg2-bin
+          mkdir -p /tmp/ion app/src/main/assets/icons
+          (cd /tmp/ion && npm pack ionicons@7.4.0 --silent && tar xzf ionicons-*.tgz)
+          SVG=$(find /tmp/ion/package -type d -name svg | head -1)
+          echo "svg dir: $SVG"
+          for n in call chatbubble compass camera settings time calendar images people mail folder calculator musical-notes document-text mic partly-sunny; do
+            if [ -f "$SVG/$n.svg" ]; then
+              rsvg-convert -w 192 -h 192 "$SVG/$n.svg" -o "app/src/main/assets/icons/$n.png"
+            else
+              echo "missing glyph: $n"
+            fi
+          done
+          cp /tmp/ion/package/LICENSE app/src/main/assets/icons/LICENSE-ionicons.txt || true
+          ls -la app/src/main/assets/icons
 
       - name: Build release (unsigned)
         run: gradle assembleRelease --no-daemon
