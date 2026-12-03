@@ -1,3 +1,8 @@
 <resources>
-    <style name="AppTheme" parent="android:Theme.Material.Wallpaper.NoTitleBar" />
+    <style name="AppTheme" parent="android:Theme.Material.Wallpaper.NoTitleBar">
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+
+    <style name="SettingsTheme" parent="android:Theme.Material.Light.NoActionBar" />
 </resources>
