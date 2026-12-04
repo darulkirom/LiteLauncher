@@ -6,8 +6,6 @@ import android.animation.ValueAnimator;
 import android.app.Activity;
 import android.app.ActivityOptions;
 import android.app.AlarmManager;
-import android.app.SearchManager;
-import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.LauncherActivityInfo;
@@ -50,7 +48,6 @@ import android.widget.BaseAdapter;
 import android.widget.EditText;
 import android.widget.FrameLayout;
 import android.widget.GridView;
-import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.PopupWindow;
 import android.widget.TextView;
@@ -167,7 +164,7 @@ public class MainActivity extends Activity {
         dismissMenu();
         if (prog > 0.001f) {
             drawer.et.setText("");
-            animate(0);
+            slide(0);
         }
     }
 
@@ -186,7 +183,7 @@ public class MainActivity extends Activity {
     public void onBackPressed() {
         if (prog > 0.001f) {
             if (drawer.et.length() > 0) drawer.et.setText("");
-            else animate(0);
+            else slide(0);
         }
         // di layar utama: tidak melakukan apa-apa (perilaku launcher)
     }
@@ -353,7 +350,6 @@ public class MainActivity extends Activity {
             if (grid.getChildCount() >= cols * rows) break;
             grid.addView(cell(a, px, labels, Color.WHITE, true, true));
         }
-        grid.setOnLongClickListener(null);
         home.addView(grid, new LinearLayout.LayoutParams(-1, 0, 1f));
 
         LinearLayout dock = new LinearLayout(this);
@@ -469,10 +465,10 @@ public class MainActivity extends Activity {
 
     private void openDrawer(boolean focus) {
         pendingFocus = focus;
-        animate(1);
+        slide(1);
     }
 
-    private void animate(float to) {
+    private void slide(float to) {
         if (anim != null) anim.cancel();
         ValueAnimator a = ValueAnimator.ofFloat(prog, to);
         a.setDuration(Math.round(260 * Math.abs(to - prog)) + 90);
@@ -701,7 +697,7 @@ public class MainActivity extends Activity {
                     if (mode == 1) {
                         vt.computeCurrentVelocity(1000);
                         float vy = vt.getYVelocity();
-                        animate(vy < -900 || (prog > 0.25f && vy < 900) ? 1 : 0);
+                        slide(vy < -900 || (prog > 0.25f && vy < 900) ? 1 : 0);
                     } else if (mode == 2 && prefs.bool("swipe", true) && e.getY() - y0 > Ui.dp(getContext(), 64)) {
                         expandShade();
                     }
@@ -709,7 +705,7 @@ public class MainActivity extends Activity {
                     return true;
                 case MotionEvent.ACTION_CANCEL:
                     removeCallbacks(lp);
-                    if (mode == 1) animate(prog > 0.5f ? 1 : 0);
+                    if (mode == 1) slide(prog > 0.5f ? 1 : 0);
                     mode = 0;
                     return true;
                 default:
@@ -892,7 +888,7 @@ public class MainActivity extends Activity {
                     float vy = vt.getYVelocity();
                     boolean close = vy > 900 || (prog < 0.75f && vy > -900);
                     dragging = false;
-                    animate(close ? 0 : 1);
+                    slide(close ? 0 : 1);
                     break;
                 default:
                     break;
