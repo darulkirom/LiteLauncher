@@ -1,7 +1,15 @@
-# Lite Launcher (arm64)
-Launcher ringan: grid aplikasi, pencarian, tekan lama = info/copot, tanpa dependency.
+# Lite Launcher (branch stock-android-17)
 
-Build:
-- GitHub Actions: push repo ini -> Actions -> unduh artifact `LiteLauncher-arm64-testkey` (ditandatangani AOSP testkey, key diunduh saat build)
-- Android Studio: buka folder ini -> Build > Build APK(s)
-Atur sebagai default: Pengaturan > Aplikasi > Aplikasi default > Aplikasi layar utama.
+Launcher ringan tanpa dependensi (Java, tanpa AndroidX) yang meniru Pixel Launcher di Android 17.
+
+- Home: At a Glance (tanggal + alarm), grid 4x5 / 5x5 / 5x6, hotseat 4 app, bilah cari pil di bawah
+- Geser atas = app drawer (blur, saran app, cari, tarik turun untuk menutup)
+- Geser bawah di home = buka panel notifikasi (refleksi, bisa gagal di sebagian ROM)
+- Tekan lama app = shortcut app, Info app, Tambah/Hapus dari home, Copot
+- Tekan lama area kosong = Wallpaper & gaya, Setelan home
+- Warna Material You (Android 12+), ikon bertema (Android 13+), nama app bisa disembunyikan
+- String di `res/values` (EN) dan `res/values-in` (ID)
+
+Belum ada: seret-lepas ikon, banyak halaman home, widget, badge notifikasi.
+
+Build: Actions > Build APK (workflow_dispatch), arm64, ditandatangani testkey AOSP.
